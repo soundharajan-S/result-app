@@ -1,0 +1,24 @@
+<h2>Madras University Result</h2>
+<input id="regno" placeholder="Register Number - Ex: 12345">
+<button onclick="checkResult()">Get Result</button>
+<div id="output"></div>
+
+<script>
+async function checkResult() {
+  let regno = document.getElementById('regno').value;
+  let res = await fetch('/api/result/' + regno);
+  let data = await res.json();
+
+  if (data.error) {
+    document.getElementById('output').innerHTML = "Result Not Found Macha!";
+  } else {
+    document.getElementById('output').innerHTML = `
+      Name: ${data.name} <br>
+      Tamil: ${data.tamil} <br>
+      English: ${data.english} <br>
+      Maths: ${data.maths} <br>
+      <b>PASS!</b>
+    `;
+  }
+}
+</script>
