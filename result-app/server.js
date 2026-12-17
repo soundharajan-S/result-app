@@ -21,11 +21,11 @@ db.serialize(() => {
   )`);
 
   // Data Insert Pannu
-  db.run(`INSERT OR REPLACE INTO results VALUES ('222206013', 'Soundharajan', 95, 88, 99,78,89)`);
-  db.run(`INSERT OR REPLACE INTO results VALUES ('222206014', 'Macha', 78, 82, 90,98,67)`);
-  db.run(`INSERT OR REPLACE INTO results VALUES ('222206015', 'ram', 80, 75, 85,67,90)`);
-  db.run(`INSERT OR REPLACE INTO results VALUES ('222206016', 'raj', 80, 75, 85,78,89)`);
-  db.run(`INSERT OR REPLACE INTO results VALUES ('222206017', 'kumar', 80, 75, 85,98,79)`);
+  db.run(`INSERT OR REPLACE INTO results VALUES ('222206013', 'Soundharajan', 95, 88, 99, 78, 89)`);
+  db.run(`INSERT OR REPLACE INTO results VALUES ('222206014', 'Macha', 78, 82, 90, 98, 67)`);
+  db.run(`INSERT OR REPLACE INTO results VALUES ('222206015', 'ram', 80, 75, 85, 67, 90)`);
+  db.run(`INSERT OR REPLACE INTO results VALUES ('222206016', 'raj', 80, 75, 85, 78, 89)`);
+  db.run(`INSERT OR REPLACE INTO results VALUES ('222206017', 'kumar', 80, 75, 85, 98 ,79)`);
 });
 
 // Frontend la irunthu Register Number varum
