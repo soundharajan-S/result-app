@@ -33,6 +33,16 @@ app.get('/api/result/:regno', (req, res) => {
     if (err) return res.json({ error: 'Database Error' });
     if (!row) return res.json({ error: 'Register Number Not Found!' });
     res.json(row);
+    // Admin - Puthu Result Add Panna
+app.post('/api/add-result', (req, res) => {
+  const { regno, name, tamil, english, maths, science, social_science } = req.body;
+  db.run(`INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [regno, name, tamil, english, maths, science, social_science],
+    (err) => {
+      if (err) return res.json({ error: 'Failed to Save!' });
+      res.json({ success: 'Result Saved Successfully!' });
+    });
+});
   });
 });
 
