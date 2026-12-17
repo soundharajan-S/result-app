@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin - Add Result</title>
+<style>
+  body{font-family:Arial;text-align:center;background:#f2f2f2;margin-top:30px}
+  .box{background:white;width:350px;margin:auto;padding:20px;border-radius:10px}
+  input{padding:10px;width:90%;margin:5px 0}
+  button{padding:10px 20px;background:green;color:white;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Admin - Add Result</h2>
+  <input id="regno" placeholder="Register No">
+  <input id="name" placeholder="Name">
+  <input id="tamil" type="number" placeholder="Tamil">
+  <input id="english" type="number" placeholder="English">
+  <input id="maths" type="number" placeholder="Maths">
+  <input id="science" type="number" placeholder="Science">
+  <input id="social" type="number" placeholder="Social Science">
+  <br><br>
+  <button onclick="save()">Save Result</button>
+  <p id="msg"></p>
+  <a href="/">Back to Result Page</a>
+</div>
+<script>
+async function save(){
+  let data = {
+    regno: document.getElementById('regno').value,
+    name: document.getElementById('name').value,
+    tamil: document.getElementById('tamil').value,
+    english: document.getElementById('english').value,
+    maths: document.getElementById('maths').value,
+    science: document.getElementById('science').value,
+    social_science: document.getElementById('social').value
+  };
+  let res = await fetch('/api/add-result', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  let result = await res.json();
+  document.getElementById('msg').innerText = result.success || result.error;
+}
+</script>
+</body>
+</html>
